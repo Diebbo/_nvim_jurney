@@ -160,23 +160,14 @@ require('project_nvim').setup {}
 
 vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter' }, { confirm = false })
 
-require('nvim-treesitter.install').update 'all'
-require('nvim-treesitter.config').setup {
-  sync_install = true,
-  modules = {},
-  ignore_install = {},
-  ensure_installed = {
-    'lua',
-    'c',
-    'rust',
-    'go',
-    'typst',
-  },
-  auto_install = true, -- autoinstall languages that are not installed yet
-  highlight = {
-    enable = true,
-  },
-}
+-- nvim-treesitter `main` branch: setup{} only takes install_dir; parsers are
+-- installed explicitly and highlighting is started per buffer.
+require('nvim-treesitter').install { 'lua', 'c', 'rust', 'go', 'typst' }
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+  end,
+})
 
 vim.pack.add({
   gh .. 'saghen/blink.lib',
