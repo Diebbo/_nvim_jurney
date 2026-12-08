@@ -76,6 +76,7 @@ require 'diebbo.util'
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
+-- map("i", "jk", "<Esc>")
 map('n', '<Esc>', '<cmd>nohlsearch<CR>')
 map('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 map('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
@@ -86,6 +87,18 @@ map('n', '<leader><leader>w', '<cmd>w<CR>', { desc = 'Save' })
 map('n', '<leader><leader>q', '<cmd>q!<CR>', { desc = 'Quit' })
 map('n', '<leader><leader>s', '<cmd>wqa!<CR>', { desc = 'Save all and exit' })
 map('n', '<leader>o', ':Ex<CR>', { desc = 'back to menu' })
+map('n', '<Tab>', ':bnext<CR>', { desc = 'next page' })
+map('n', '<S-Tab>', ':bprev<CR>', { desc = 'previous page' })
+
+-- diagnostics and lsp
+map('n', '<leader>q', function()
+  vim.diagnostic.setqflist { severity = vim.diagnostic.severity.ERROR }
+end, { desc = 'List LSP errors' })
+
+map('n', '<leader>td', function()
+  vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end, { desc = 'Toggle diagnostics' })
+map('n', '<leader>gt', vim.lsp.buf.type_definition, { desc = 'Go to type definition' })
 
 map('v', '<leader>ns', function()
   require('snippets.creator').create_from_visual()
@@ -107,11 +120,9 @@ map('n', '<leader>ft', ':Floaterm<CR>', { noremap = true, silent = true, desc = 
 
 map('n', '<leader>gg', ':Floatgit<CR>', { noremap = true, silent = true, desc = 'Toggle floating lazygit' })
 
-map('n', '<leader>km', function() -- Open a floating windows with nvim keymaps file
-  local keymaps_file = vim.fn.stdpath 'config' .. '/lua/diebbo/keymaps.lua'
-  vim.cmd 'Floatwin'
-  vim.cmd('edit ' .. keymaps_file)
-end, { desc = 'Show keymaps' })
+map('n', '<leader>km', ':WhichKey<CR>', { desc = 'Show keymaps' })
+
+map('i', '<C-e>', '<C-o>A', { desc = 'End of line in insert mode' })
 
 -- INFO: plugins
 local gh = 'https://github.com/'
@@ -448,12 +459,14 @@ map('n', '<leader>sc', function()
     search_dirs = { vim.fn.stdpath 'config' .. '/init.lua' },
   }
 end, { desc = 'Search in init.lua' })
-map('n', '<C-o>', function()
+map('n', '<M-o>', function()
   pickers.live_grep {
     prompt_title = 'Open directory',
     search_dirs = { vim.fn.expand '~/programming/' },
   }
 end, { desc = 'Project picker' })
+
+map('n', '<leader>st', pickers.lsp_type_definitions, { desc = '[S]earch [T]ype definitions' })
 
 -- telescope.load_extension 'projects'
 -- map('n', 'wc', telescope.extensions.projects.projects {}, opts)
