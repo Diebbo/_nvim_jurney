@@ -534,6 +534,25 @@ require('nvim-autopairs').setup()
 require('todo-comments').setup()
 require('colorizer').setup()
 
+-- claudecode.nvim: bridges Neovim and the Claude Code CLI (uses your Claude login, no API key)
+vim.pack.add({ gh .. 'coder/claudecode.nvim' }, { confirm = false })
+require('claudecode').setup {
+  terminal = {
+    provider = 'native', -- no snacks.nvim dependency
+    split_side = 'right',
+    split_width_percentage = 0.35,
+  },
+}
+map('n', '<leader>ac', '<cmd>ClaudeCode<CR>', { desc = 'Claude: toggle' })
+map('n', '<leader>af', '<cmd>ClaudeCodeFocus<CR>', { desc = 'Claude: focus' })
+map('n', '<leader>ar', '<cmd>ClaudeCode --resume<CR>', { desc = 'Claude: resume session' })
+map('n', '<leader>aC', '<cmd>ClaudeCode --continue<CR>', { desc = 'Claude: continue last' })
+map('n', '<leader>am', '<cmd>ClaudeCodeSelectModel<CR>', { desc = 'Claude: select model' })
+map('n', '<leader>ab', '<cmd>ClaudeCodeAdd %<CR>', { desc = 'Claude: add current buffer' })
+map('v', '<leader>as', '<cmd>ClaudeCodeSend<CR>', { desc = 'Claude: send selection' })
+map('n', '<leader>aa', '<cmd>ClaudeCodeDiffAccept<CR>', { desc = 'Claude: accept diff' })
+map('n', '<leader>ad', '<cmd>ClaudeCodeDiffDeny<CR>', { desc = 'Claude: deny diff' })
+
 -- uncomment to enable automatic plugin updates
 -- vim.pack.update()
 vim.api.nvim_create_autocmd('FileType', {
