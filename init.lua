@@ -172,6 +172,7 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.pack.add({
   gh .. 'saghen/blink.lib',
   gh .. 'zbirenbaum/copilot.lua',
+  gh .. 'copilotlsp-nvim/copilot-lsp',
 
   gh .. 'saghen/blink.cmp', -- Dep on lib
 
@@ -182,22 +183,41 @@ vim.pack.add({
 require('copilot').setup {
   -- suggestion = { enabled = false },
   -- panel = { enabled = false },
-  copilot_node_command = vim.fn.expand '$HOME' .. '/.nvm/versions/node/v22.22.3/bin/node',
+  copilot_node_command = vim.fn.expand '$HOME' .. '/.nvm/versions/node/v22.23.2/bin/node',
   filetypes = {
     ['*'] = false, -- Disable for all file types by default
     ['lua'] = true,
     ['python'] = true,
-    ['javascript'] = true,
-    ['typescript'] = true,
+    -- ['javascript'] = true,
+    -- ['typescript'] = true,
     ['go'] = true,
     ['rust'] = true,
     ['java'] = true,
     ['c'] = true,
     ['cpp'] = true,
-    ['typst'] = true,
+    -- ['typst'] = true,
   },
   copilot_model = '',
+  nes = {
+    enabled = true, -- requires copilot-lsp as a dependency
+    keymap = {
+      accept_and_goto = '<M-p>',
+      accept = false,
+      dismiss = '<Esc>',
+    },
+  },
 }
+require('copilot-lsp').setup {
+  nes = {
+    move_count_threshold = 3, -- Clear after 3 cursor movements, to avoid stale suggestions
+  },
+}
+vim.api.nvim_create_autocmd('ColorScheme', {
+  callback = function()
+    vim.api.nvim_set_hl(0, 'CopilotSuggestion', { fg = '#83a598', italic = true })
+    vim.api.nvim_set_hl(0, 'CopilotAnnotation', { fg = '#83a598' })
+  end,
+})
 
 -- local cop_sugg = require 'copilot.suggestion'
 -- map('i', '<C-g>', cop_sugg.accept_line, { expr = true, silent = true })
@@ -319,6 +339,7 @@ local lsp_servers = {
   jsonls = {},
   yamlls = {},
   marksman = {},
+  copilot_lsp_server = {},
 }
 
 vim.pack.add({
