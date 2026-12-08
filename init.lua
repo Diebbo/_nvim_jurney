@@ -90,6 +90,8 @@ map('n', '<leader>o', ':Ex<CR>', { desc = 'back to menu' })
 map('n', '<Tab>', ':bnext<CR>', { desc = 'next page' })
 map('n', '<S-Tab>', ':bprev<CR>', { desc = 'previous page' })
 
+map('n', '<leader>md', ':MarkdownPreviewToggle<CR>', { desc = 'Toggle markdown preview' })
+
 -- diagnostics and lsp
 map('n', '<leader>q', function()
   vim.diagnostic.setqflist { severity = vim.diagnostic.severity.ERROR }
@@ -134,6 +136,20 @@ vim.pack.add({
 
 -- require('koda').setup { transparent = true }
 vim.cmd 'colorscheme kanagawa'
+
+vim.api.nvim_create_autocmd('PackChanged', {
+  callback = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if name == 'markdown-preview.nvim' and (kind == 'install' or kind == 'update') then
+      if not ev.data.active then
+        vim.cmd.packadd { name, bang = true }
+      end
+      vim.fn['mkdp#util#install']()
+    end
+  end,
+})
+
+vim.pack.add({ gh .. 'iamcco/markdown-preview.nvim' }, { confirm = false })
 
 -- projects
 vim.pack.add({
