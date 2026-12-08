@@ -118,10 +118,11 @@ local gh = 'https://github.com/'
 
 vim.pack.add({
   gh .. 'oskarnurm/koda.nvim',
+  gh .. 'rebelot/kanagawa.nvim',
 }, { confirm = false })
 
 -- require('koda').setup { transparent = true }
-vim.cmd 'colorscheme koda'
+vim.cmd 'colorscheme kanagawa'
 
 -- projects
 vim.pack.add({
