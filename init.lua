@@ -69,6 +69,9 @@ vim.diagnostic.config {
   virtual_text = true, -- show inline diagnostics
 }
 
+-- INFO deps
+require 'diebbo.util'
+
 -- INFO: keymaps
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
