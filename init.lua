@@ -88,8 +88,13 @@ map('n', '<leader><leader>s', '<cmd>wqa!<CR>', { desc = 'Save all and exit' })
 map('n', '<leader>o', ':Ex<CR>', { desc = 'back to menu' })
 
 map('v', '<leader>ns', function()
-  require('diebbo.snippets-creator').create_from_visual()
+  require('snippets.creator').create_from_visual()
 end, { desc = 'New snippet from selection' })
+
+-- open the snippet file
+map('n', '<leader>ss', function()
+  require('snippets.creator').open_snippet_file()
+end, { desc = 'Open corresponding snippet file' })
 
 map('n', '<leader>tw', '<cmd>set wrap!<CR>', { desc = 'Toggle Wrap', silent = true })
 
