@@ -4,3 +4,5 @@ test.sh
 nvim
 .env
 /lazy-lock.json
+node_modules/
+yarn.lock
