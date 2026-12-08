@@ -300,7 +300,7 @@ require('blink.cmp').setup {
 local lsp_servers = {
   lua_ls = {
     -- https://luals.github.io/wiki/settings/ | `:h nvim_get_runtime_file`
-    Lua = { workspace = { library = vim.api.nvim_get_runtime_file('lua', true) } },
+    Lua = { workspace = { library = vim.api.nvim_get_runtime_file('lua', true), checkThirdParty = false } },
   },
   tinymist = {},
   clangd = {},
@@ -372,6 +372,7 @@ require('mason-tool-installer').setup {
     'shellcheck',
     'typstyle',
     'luacheck',
+    'lua-language-server',
     'stylelint',
     'yamllint',
     'markdownlint',
@@ -384,6 +385,9 @@ require('mason-tool-installer').setup {
 for server, config in pairs(lsp_servers) do
   vim.lsp.config(server, {
     settings = config,
+    root_dir = server == 'lua_ls' and function(fname)
+      return vim.fs.root(fname, { '.git', '.luarc.json', 'init.lua' })
+    end or nil,
     -- only create the keymaps if the server attaches successfully
     on_attach = function(_, bufnr)
       vim.keymap.set('n', 'grd', vim.lsp.buf.definition, { buffer = bufnr, desc = 'vim.lsp.buf.definition()' })
