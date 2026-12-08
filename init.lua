@@ -120,7 +120,7 @@ map('n', '<leader><leader>a', 'gg<S-v>G', { desc = 'Select all' }) -- select all
 map('n', '<leader>fw', ':Floatwin<CR>', { noremap = true, silent = true, desc = 'Toggle floating window' }) -- float term with lazy git
 map('n', '<leader>ft', ':Floaterm<CR>', { noremap = true, silent = true, desc = 'Toggle floating terminal' })
 
-map('n', '<leader>gg', ':Floatgit<CR>', { noremap = true, silent = true, desc = 'Toggle floating lazygit' })
+map('n', '<leader>gg', ':FloatGit<CR>', { noremap = true, silent = true, desc = 'Toggle floating lazygit' })
 
 map('n', '<leader>km', ':WhichKey<CR>', { desc = 'Show keymaps' })
 
