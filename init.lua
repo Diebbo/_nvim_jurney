@@ -424,14 +424,6 @@ require('conform').setup {
   end,
 }
 
-vim.api.nvim_create_autocmd({ 'BufWritePost', 'BufReadPost' }, {
-  callback = function()
-    if vim.g.autolint then
-      require('lint').try_lint()
-    end
-  end,
-})
-
 -- keymaps
 map('n', '<leader>tf', function()
   vim.g.autoformat = not vim.g.autoformat
@@ -464,6 +456,9 @@ require('lint').linters_by_ft = {
 
 vim.api.nvim_create_autocmd({ 'BufWritePost', 'BufReadPost' }, {
   callback = function()
+    if not vim.g.autolint then
+      return
+    end
     require('lint').try_lint()
   end,
 })
