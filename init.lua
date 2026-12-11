@@ -137,6 +137,17 @@ vim.pack.add({
 -- require('koda').setup { transparent = true }
 vim.cmd 'colorscheme kanagawa'
 
+-- diff mode: high-contrast green/red, and highlight the changed words inside a line
+vim.o.diffopt = 'internal,filler,closeoff,indent-heuristic,linematch:60,inline:word'
+local function diff_highlights()
+  vim.api.nvim_set_hl(0, 'DiffAdd', { bg = '#2d4a2d' }) -- added lines: green
+  vim.api.nvim_set_hl(0, 'DiffDelete', { bg = '#4f2a2a', fg = '#7a3b3b' }) -- removed lines: red
+  vim.api.nvim_set_hl(0, 'DiffChange', { bg = '#2a2f3d' }) -- changed line: subtle tint
+  vim.api.nvim_set_hl(0, 'DiffText', { bg = '#6b4f1d', bold = true }) -- the exact changed words
+end
+diff_highlights()
+vim.api.nvim_create_autocmd('ColorScheme', { callback = diff_highlights })
+
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
